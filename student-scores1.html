@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบตรวจสอบคะแนน ปี 2568 - นักเรียน</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            font-family: 'Prompt', sans-serif;
+        }
+        
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .search-animation {
+            transition: all 0.3s ease;
+        }
+        
+        .search-animation:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .result-fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 smooth-scroll">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-6 sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col items-center space-y-4">
+                <div class="w-32 h-32 bg-white rounded-full flex items-center justify-center text-6xl">
+                    🏫
+                </div>
+                <h1 class="text-2xl md:text-3xl font-bold text-center">ระบบตรวจสอบคะแนน ปี 2568</h1>
+                <p class="text-blue-100 text-center">สำหรับนักเรียน</p>
+            </div>
+            
+            <!-- Navigation Menu -->
+            <nav class="mt-6">
+                <div class="flex justify-center space-x-6">
+                    <button onclick="scrollToSection('search')" 
+                            class="bg-white bg-opacity-20 hover:bg-opacity-30 px-4 py-2 rounded-full transition-all duration-300 flex items-center space-x-2">
+                        <span>🔍</span>
+                        <span>ค้นหาคะแนน</span>
+                    </button>
+                    <button onclick="scrollToSection('info')" 
+                            class="bg-white bg-opacity-20 hover:bg-opacity-30 px-4 py-2 rounded-full transition-all duration-300 flex items-center space-x-2">
+                        <span>📚</span>
+                        <span>ข้อมูลการประเมิน</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section id="search" class="py-12 bg-white">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">🔐 เข้าสู่ระบบตรวจสอบคะแนน</h2>
+                <p class="text-gray-600">กรอกเลขประจำตัวและรหัสผ่าน เพื่อตรวจสอบคะแนนส่วนตัว</p>
+            </div>
+            
+            <div class="bg-white rounded-2xl card-shadow p-8">
+                <form id="searchForm" class="space-y-6">
+                    <div>
+                        <label for="studentId" class="block text-lg font-medium text-gray-700 mb-3">
+                            เลขประจำตัวนักเรียน (5 หลัก)
+                        </label>
+                        <input type="text" 
+                               id="studentId" 
+                               maxlength="5" 
+                               pattern="[0-9]{5}"
+                               placeholder="เช่น 12345"
+                               class="w-full px-6 py-4 text-xl border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none search-animation text-center"
+                               required>
+                    </div>
+                    
+                    <div>
+                        <label for="password" class="block text-lg font-medium text-gray-700 mb-3">
+                            รหัสผ่าน (วันเกิด 8 หลัก)
+                        </label>
+                        <input type="password" 
+                               id="password" 
+                               maxlength="8" 
+                               pattern="[0-9]{8}"
+                               placeholder="เช่น 15012550 (วว/ดด/ปปปป)"
+                               class="w-full px-6 py-4 text-xl border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none search-animation text-center"
+                               required>
+                        <p class="text-sm text-gray-500 mt-2 text-center">รูปแบบ: วันเดือนปี เช่น 15 มกราคม 2550 = 15012550</p>
+                    </div>
+                    
+                    <button type="submit" 
+                            class="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 text-lg">
+                        🔐 เข้าสู่ระบบและค้นหาคะแนน
+                    </button>
+                </form>
+                
+                <!-- Help Info -->
+                <div class="mt-8 bg-yellow-50 border border-yellow-200 rounded-xl p-6">
+                    <h4 class="font-bold text-yellow-800 mb-3">💡 วิธีการใช้งาน:</h4>
+                    <div class="text-sm text-yellow-700 space-y-2">
+                        <div class="flex items-start space-x-2">
+                            <span>1.</span>
+                            <span>กรอกเลขประจำตัวนักเรียน 5 หลัก</span>
+                        </div>
+                        <div class="flex items-start space-x-2">
+                            <span>2.</span>
+                            <span>กรอกรหัสผ่าน (วันเกิดของคุณ 8 หลัก)</span>
+                        </div>
+                        <div class="flex items-start space-x-2">
+                            <span>3.</span>
+                            <span>คลิกปุ่มเข้าสู่ระบบ</span>
+                        </div>
+                        <div class="mt-4 p-3 bg-white rounded-lg">
+                            <div class="font-medium text-yellow-800">ตัวอย่างรหัสผ่าน:</div>
+                            <div class="text-yellow-700">เกิดวันที่ 15 มกราคม 2550 → รหัสผ่าน: 15012550</div>
+                        </div>
+                        <div class="mt-3 text-xs text-yellow-600">
+                            หากลืมรหัสผ่าน กรุณาติดต่อครูประจำชั้น
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Loading Animation -->
+                <div id="loading" class="hidden text-center py-8">
+                    <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+                    <p class="mt-4 text-gray-600">กำลังตรวจสอบข้อมูล...</p>
+                </div>
+                
+                <!-- Search Result -->
+                <div id="searchResult" class="hidden mt-8"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section id="info" class="py-12 bg-gray-100">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">📚 ข้อมูลการประเมิน</h2>
+                <p class="text-gray-600">รายละเอียดการแบ่งคะแนนในแต่ละหน่วยการเรียน</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Unit 1 -->
+                <div class="bg-white rounded-xl card-shadow p-6 text-center">
+                    <div class="text-4xl mb-4">📝</div>
+                    <h3 class="text-xl font-bold text-blue-600 mb-2">หน่วยที่ 1</h3>
+                    <div class="text-3xl font-bold text-gray-800 mb-2">10 คะแนน</div>
+                    <p class="text-gray-600 text-sm">แบบทดสอบ / การบ้าน</p>
+                </div>
+                
+                <!-- Unit 2 -->
+                <div class="bg-white rounded-xl card-shadow p-6 text-center">
+                    <div class="text-4xl mb-4">📊</div>
+                    <h3 class="text-xl font-bold text-green-600 mb-2">หน่วยที่ 2</h3>
+                    <div class="text-3xl font-bold text-gray-800 mb-2">25 คะแนน</div>
+                    <p class="text-gray-600 text-sm">โครงงาน / รายงาน</p>
+                </div>
+                
+                <!-- Unit 3 -->
+                <div class="bg-white rounded-xl card-shadow p-6 text-center">
+                    <div class="text-4xl mb-4">🎯</div>
+                    <h3 class="text-xl font-bold text-yellow-600 mb-2">หน่วยที่ 3</h3>
+                    <div class="text-3xl font-bold text-gray-800 mb-2">15 คะแนน</div>
+                    <p class="text-gray-600 text-sm">กิจกรรม / การนำเสนอ</p>
+                </div>
+                
+                <!-- Midterm -->
+                <div class="bg-white rounded-xl card-shadow p-6 text-center">
+                    <div class="text-4xl mb-4">📋</div>
+                    <h3 class="text-xl font-bold text-purple-600 mb-2">สอบกลางภาค</h3>
+                    <div class="text-3xl font-bold text-gray-800 mb-2">20 คะแนน</div>
+                    <p class="text-gray-600 text-sm">ข้อสอบกลางภาค</p>
+                </div>
+                
+                <!-- Final -->
+                <div class="bg-white rounded-xl card-shadow p-6 text-center">
+                    <div class="text-4xl mb-4">🏆</div>
+                    <h3 class="text-xl font-bold text-red-600 mb-2">สอบปลายภาค</h3>
+                    <div class="text-3xl font-bold text-gray-800 mb-2">30 คะแนน</div>
+                    <p class="text-gray-600 text-sm">ข้อสอบปลายภาค</p>
+                </div>
+                
+                <!-- Total -->
+                <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl card-shadow p-6 text-center">
+                    <div class="text-4xl mb-4">💯</div>
+                    <h3 class="text-xl font-bold mb-2">คะแนนรวม</h3>
+                    <div class="text-3xl font-bold mb-2">100 คะแนน</div>
+                    <p class="text-blue-100 text-sm">คะแนนเต็มทั้งหมด</p>
+                </div>
+            </div>
+            
+            <!-- Grade Scale -->
+            <div class="mt-8 bg-white rounded-xl card-shadow p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">📊 เกณฑ์การให้เกรด</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="text-center p-3 bg-green-50 rounded-lg">
+                        <div class="text-lg font-bold text-green-600">A</div>
+                        <div class="text-sm text-gray-600">80-100</div>
+                    </div>
+                    <div class="text-center p-3 bg-blue-50 rounded-lg">
+                        <div class="text-lg font-bold text-blue-600">B</div>
+                        <div class="text-sm text-gray-600">70-79</div>
+                    </div>
+                    <div class="text-center p-3 bg-yellow-50 rounded-lg">
+                        <div class="text-lg font-bold text-yellow-600">C</div>
+                        <div class="text-sm text-gray-600">60-69</div>
+                    </div>
+                    <div class="text-center p-3 bg-red-50 rounded-lg">
+                        <div class="text-lg font-bold text-red-600">D</div>
+                        <div class="text-sm text-gray-600">50-59</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <div class="mb-4">
+                <p class="text-lg font-medium">พัฒนาโดย Kru Chanakan Sainak</p>
+            </div>
+            <div class="border-t border-white border-opacity-20 pt-4">
+                <p class="text-sm text-blue-100">© 2025 ระบบตรวจสอบคะแนนออนไลน์</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 🔗 ใส่ URL ที่ได้จาก Google Apps Script ตรงนี้
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby1YhDKvtoav6C6uWK_f7rM30IoVxZF3x2UGwEp55z4tb8SuKTPNH0QY6PTIvZuVD4OZQ/exec';
+        
+        // ตัวแปรเก็บข้อมูลนักเรียน
+        let studentsData = [];
+        
+        // ฟังก์ชันดึงข้อมูลจาก Google Sheets
+        async function loadStudentsFromSheets() {
+            try {
+                console.log('กำลังดึงข้อมูลจาก Google Sheets...');
+                const response = await fetch(GOOGLE_SCRIPT_URL);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+                
+                studentsData = data;
+                console.log('ดึงข้อมูลสำเร็จ:', studentsData.length, 'คน');
+                return studentsData;
+                
+            } catch (error) {
+                console.error('เกิดข้อผิดพลาดในการดึงข้อมูล:', error);
+                
+                // แสดงข้อความแจ้งเตือนแต่ไม่แสดงข้อมูลตัวอย่าง
+                studentsData = [];
+                alert('ไม่สามารถเชื่อมต่อ Google Sheets ได้\n\nกรุณาติดต่อครูเพื่อตรวจสอบระบบ');
+                return studentsData;
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', async function() {
+            // ดึงข้อมูลจาก Google Sheets
+            await loadStudentsFromSheets();
+        });
+
+        // Smooth scroll function
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Search form handler with password validation
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const studentId = document.getElementById('studentId').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const loading = document.getElementById('loading');
+            const resultDiv = document.getElementById('searchResult');
+            
+            if (studentId.length !== 5) {
+                alert('กรุณากรอกเลขประจำตัวนักเรียน 5 หลัก');
+                return;
+            }
+            
+            if (password.length !== 8) {
+                alert('กรุณากรอกรหัสผ่าน 8 หลัก (วันเกิด)');
+                return;
+            }
+            
+            // Show loading
+            loading.classList.remove('hidden');
+            resultDiv.classList.add('hidden');
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                const student = studentsData.find(s => s.studentId === studentId && s.password === password);
+                
+                loading.classList.add('hidden');
+                
+                if (student) {
+                    displaySearchResult(student);
+                } else {
+                    displayLoginError();
+                }
+            }, 1500);
+        });
+
+        function displaySearchResult(student) {
+            const resultDiv = document.getElementById('searchResult');
+            const totalScoreColor = getScoreColor(student.total, 100);
+            const grade = getGrade(student.total);
+            
+            resultDiv.innerHTML = `
+                <div class="result-fade-in bg-gradient-to-r from-green-50 to-blue-50 border-2 border-green-200 rounded-xl p-6">
+                    <div class="text-center mb-6">
+                        <div class="text-4xl mb-2">✅</div>
+                        <h3 class="text-2xl font-bold text-green-700">เข้าสู่ระบบสำเร็จ</h3>
+                        <p class="text-green-600">ยินดีต้อนรับ ${student.name}</p>
+                    </div>
+                    
+                    <!-- Basic Info -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-white rounded-lg p-4">
+                            <div class="text-sm text-gray-500">เลขที่</div>
+                            <div class="text-xl font-bold">${student.no}</div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-4">
+                            <div class="text-sm text-gray-500">เลขประจำตัว</div>
+                            <div class="text-xl font-bold">${student.studentId}</div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-4 md:col-span-2">
+                            <div class="text-sm text-gray-500">ชื่อ-นามสกุล</div>
+                            <div class="text-xl font-bold">${student.name}</div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-4">
+                            <div class="text-sm text-gray-500">ห้อง</div>
+                            <div class="text-xl font-bold">${student.room}</div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-4">
+                            <div class="text-sm text-gray-500">คะแนนรวม</div>
+                            <div class="text-3xl font-bold ${totalScoreColor}">${student.total}/100</div>
+                            <div class="text-lg font-bold ${totalScoreColor}">เกรด ${grade}</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Detailed Scores -->
+                    <div class="bg-white rounded-lg p-4">
+                        <h4 class="text-lg font-bold text-gray-800 mb-4">📊 รายละเอียดคะแนน</h4>
+                        <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                            <div class="text-center p-3 bg-blue-50 rounded-lg">
+                                <div class="text-xs text-gray-500 mb-1">หน่วยที่ 1</div>
+                                <div class="text-lg font-bold ${getScoreColor(student.unit1, 10)}">${student.unit1}/10</div>
+                            </div>
+                            <div class="text-center p-3 bg-green-50 rounded-lg">
+                                <div class="text-xs text-gray-500 mb-1">หน่วยที่ 2</div>
+                                <div class="text-lg font-bold ${getScoreColor(student.unit2, 25)}">${student.unit2}/25</div>
+                            </div>
+                            <div class="text-center p-3 bg-yellow-50 rounded-lg">
+                                <div class="text-xs text-gray-500 mb-1">หน่วยที่ 3</div>
+                                <div class="text-lg font-bold ${getScoreColor(student.unit3, 15)}">${student.unit3}/15</div>
+                            </div>
+                            <div class="text-center p-3 bg-purple-50 rounded-lg">
+                                <div class="text-xs text-gray-500 mb-1">กลางภาค</div>
+                                <div class="text-lg font-bold ${getScoreColor(student.midterm, 20)}">${student.midterm}/20</div>
+                            </div>
+                            <div class="text-center p-3 bg-red-50 rounded-lg">
+                                <div class="text-xs text-gray-500 mb-1">ปลายภาค</div>
+                                <div class="text-lg font-bold ${getScoreColor(student.final, 30)}">${student.final}/30</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Encouragement Message -->
+                    <div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4 text-center">
+                        <div class="text-2xl mb-2">${getEncouragementEmoji(student.total)}</div>
+                        <p class="text-blue-800 font-medium">${getEncouragementMessage(student.total)}</p>
+                    </div>
+                </div>
+            `;
+            
+            resultDiv.classList.remove('hidden');
+        }
+
+        function displayLoginError() {
+            const resultDiv = document.getElementById('searchResult');
+            
+            resultDiv.innerHTML = `
+                <div class="result-fade-in bg-gradient-to-r from-red-50 to-orange-50 border-2 border-red-200 rounded-xl p-6 text-center">
+                    <div class="text-4xl mb-4">🔒</div>
+                    <h3 class="text-2xl font-bold text-red-700 mb-2">เข้าสู่ระบบไม่สำเร็จ</h3>
+                    <p class="text-gray-600 mb-4">เลขประจำตัวหรือรหัสผ่านไม่ถูกต้อง</p>
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-left">
+                        <h4 class="font-bold text-yellow-800 mb-2">💡 คำแนะนำ:</h4>
+                        <ul class="text-sm text-yellow-700 space-y-1">
+                            <li>• ตรวจสอบเลขประจำตัว 5 หลัก</li>
+                            <li>• รหัสผ่านคือวันเกิด 8 หลัก (วว/ดด/ปปปป)</li>
+                            <li>• เช่น 15 มกราคม 2550 = 15012550</li>
+                            <li>• หากลืมรหัสผ่าน ติดต่อครูประจำชั้น</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+            
+            resultDiv.classList.remove('hidden');
+        }
+
+        function getScoreColor(score, maxScore = 100) {
+            const percentage = (score / maxScore) * 100;
+            if (percentage >= 90) return 'text-green-600';
+            if (percentage >= 80) return 'text-blue-600';
+            if (percentage >= 70) return 'text-yellow-600';
+            if (percentage >= 60) return 'text-orange-600';
+            return 'text-red-600';
+        }
+
+        function getGrade(score) {
+            if (score >= 80) return '4';
+ 	    if (score >= 75) return '3.5';
+            if (score >= 70) return '3';
+ 	    if (score >= 65) return '2.5';
+            if (score >= 60) return '2';
+ 	    if (score >= 55) return '1.5';
+            if (score >= 50) return '1';
+            return '0';
+        }
+
+        function getEncouragementEmoji(score) {
+            if (score >= 90) return '🏆';
+            if (score >= 80) return '🌟';
+            if (score >= 70) return '👍';
+            if (score >= 60) return '💪';
+            return '📚';
+        }
+
+        function getEncouragementMessage(score) {
+            if (score >= 90) return 'ยอดเยี่ยม! คุณทำได้ดีมาก';
+            if (score >= 80) return 'เก่งมาก! ผลงานของคุณดีเยี่ยม';
+            if (score >= 70) return 'ดีมาก! คุณมีความพยายามที่ดี';
+            if (score >= 60) return 'ดี! พยายามต่อไปนะ';
+            return 'ต้องพยายามมากขึ้น สู้ๆ!';
+        }
+
+        // Input validation for student ID
+        document.getElementById('studentId').addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/[^0-9]/g, '');
+        });
+
+        // Input validation for password
+        document.getElementById('password').addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/[^0-9]/g, '');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'982a5cad003ee878',t:'MTc1ODQ2NjA5MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
